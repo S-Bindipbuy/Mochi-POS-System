@@ -36,14 +36,34 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+
+        if ($user) {
+            $user->loadMissing(["role", "themes"]);
+        }
+
         return [
             ...parent::share($request),
             "auth" => [
-                "user" => auth()->user()
-                    ? auth()->user()->only("id", "email", "image", "themes")
+                "user" => $user
+                    ? $user->only([
+                        "id",
+                        "name",
+                        "email",
+                        "image",
+                        "themes_id",
+                        "role_id",
+                        "themes",
+                        "role",
+                    ])
                     : [],
             ],
             "theme" => Themes::all(),
+            "flash" => [
+                "success" => fn() => $request->session()->get("success"),
+                "error" => fn() => $request->session()->get("error"),
+                "invoice_id" => fn() => $request->session()->get("invoice_id"),
+            ],
         ];
     }
 }

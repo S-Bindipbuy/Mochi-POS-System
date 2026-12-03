@@ -1,25 +1,217 @@
 @import "tailwindcss";
-@plugin "daisyui" {
-    themes:
-        light --default,
-        dark --prefersdark,
-        cupcake,
-        caramellatte,
-        synthwave;
-}
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
+@source '../**/*.jsx';
 
 @theme {
     --font-sans:
         "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
         "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
         "Noto Color Emoji";
-    --color-cpc-blue: #89b4fa;
-    --color-cpc-lavendar: #b4befe;
-    --color-cpc-base: #1e1e2e;
-    --color-custom-white: #d9d9d9;
+    --color-ink: #111111;
+    --color-paper: #ffffff;
+    --color-mist: #f4f4f1;
+    --color-line: #e5e5df;
+    --color-muted: #77776f;
+    --color-soft: #fafaf8;
+}
+
+::selection,
+input::selection,
+textarea::selection,
+[contenteditable="true"]::selection {
+    color: var(--color-paper);
+    background-color: var(--color-ink);
+}
+
+.login-brand-panel ::selection {
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+}
+
+@media print {
+    @page {
+        margin: 8mm;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    body > * {
+        display: none !important;
+    }
+
+    body > .receipt-overlay {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+        width: auto !important;
+        height: auto !important;
+        padding: 0 !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+    }
+
+    .receipt-print,
+    .receipt-print * {
+        visibility: visible !important;
+    }
+
+    .receipt-print {
+        position: static !important;
+        inset: auto !important;
+        width: 80mm !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        break-inside: avoid-page !important;
+        page-break-inside: avoid !important;
+    }
+
+    .receipt-line {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
+
+html[data-theme="cupcake"] {
+    --color-ink: #281921;
+    --color-paper: #fffafc;
+    --color-mist: #f8ebf0;
+    --color-line: #ead4dd;
+    --color-muted: #856d78;
+    --color-soft: #fff4f8;
+}
+
+html[data-theme="caramellatte"] {
+    --color-ink: #2c2118;
+    --color-paper: #fffdf8;
+    --color-mist: #f3eadf;
+    --color-line: #e3d4c2;
+    --color-muted: #7b6855;
+    --color-soft: #fbf6ee;
+}
+
+html[data-theme="tokyonight"] {
+    --color-ink: #141b2d;
+    --color-paper: #f9fbff;
+    --color-mist: #e7edf8;
+    --color-line: #d0d9eb;
+    --color-muted: #64718b;
+    --color-soft: #f1f5fe;
+}
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        @apply bg-mist text-ink;
+    }
+
+    button,
+    [role="button"],
+    summary,
+    label[for] {
+        cursor: pointer;
+    }
+}
+
+@layer components {
+    .surface {
+        @apply rounded-3xl border border-line bg-paper;
+    }
+
+    .field {
+        @apply w-full rounded-2xl border border-line bg-paper px-4 py-3 text-sm text-ink outline-none transition placeholder:text-neutral-400 focus:border-ink focus:ring-4 focus:ring-ink/5;
+    }
+
+    select.field {
+        color-scheme: light;
+        color: var(--color-ink);
+        background-color: var(--color-paper);
+        cursor: pointer;
+        text-align: left;
+        text-align-last: left;
+        padding-top: 0;
+        padding-bottom: 0;
+        line-height: 1.25rem;
+        padding-right: 2.75rem;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5 7.5 5 5 5-5' stroke='%23111111' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.9rem center;
+        background-size: 1rem;
+    }
+
+    select.field option {
+        color: var(--color-ink);
+        background-color: var(--color-paper);
+    }
+
+    .label {
+        @apply mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted;
+    }
+
+    .btn-solid {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-neutral-800 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-paper px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink hover:bg-mist;
+    }
+
+    .btn-mini {
+        @apply inline-flex items-center justify-center rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-ink hover:bg-mist;
+    }
+
+    .btn-danger {
+        @apply inline-flex items-center justify-center rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-red-300 hover:bg-red-50 hover:text-red-700;
+    }
+
+    .chip {
+        @apply inline-flex items-center rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-muted transition hover:border-ink hover:text-ink;
+    }
+
+    .chip-active {
+        @apply border-ink bg-ink text-white hover:border-ink hover:text-white;
+    }
+
+    .table-shell {
+        @apply overflow-x-auto rounded-3xl border border-line bg-paper;
+    }
+
+    .data-table {
+        @apply w-full min-w-[640px] border-collapse text-left text-sm;
+    }
+
+    .data-table thead th {
+        @apply border-b border-line bg-soft px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted;
+    }
+
+    .data-table tbody td {
+        @apply border-b border-line/70 px-5 py-4 align-middle;
+    }
+
+    .data-table tbody tr {
+        @apply transition hover:bg-soft;
+    }
+
+    .data-table tbody tr:last-child td {
+        @apply border-b-0;
+    }
 }

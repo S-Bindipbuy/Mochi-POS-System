@@ -1,61 +1,131 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Mochi POS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Mochi POS is a flexible point-of-sale app for restaurants, cafés, and small markets. It brings product management, checkout, stock tracking, invoices, and staff tools into one workspace.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Separate admin and cashier workspaces
+- Product and category management, with product images
+- Stock management, low-stock alerts, and sold-out controls
+- Live stock updates sent to open POS screens with Server-Sent Events
+- Server-side cart reservations: selected quantities are held for up to 10 minutes so cashiers do not sell the same limited stock
+- Checkout confirmation with configurable tax and printable receipts
+- Customer order history and admin invoice history
+- Team accounts, appearance settings, and audit log
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Screenshots
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The screenshots are stored in [`docs/screenshots`](docs/screenshots).
 
-## Learning Laravel
+| Dashboard | Stock management |
+| --- | --- |
+| ![Mochi POS dashboard](docs/screenshots/dashboard.png) | ![Stock management page](docs/screenshots/stock-management.png) |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Stock availability | Checkout |
+| --- | --- |
+| ![Stock availability controls](docs/screenshots/stock-availability.png) | ![Checkout screen](docs/screenshots/checkout.png) |
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+| Receipt | Invoice history |
+| --- | --- |
+| ![Printed receipt](docs/screenshots/receipt.png) | ![Invoice history page](docs/screenshots/invoice-history.png) |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Sign in | Theme preferences |
+| --- | --- |
+| ![Desktop sign-in page](docs/screenshots/sign-in-desktop.png) | ![Theme preferences page](docs/screenshots/theme-preferences.png) |
 
-## Laravel Sponsors
+| Cupcake theme | Caramel latte theme |
+| --- | --- |
+| ![Cupcake theme](docs/screenshots/cupcake-theme.png) | ![Caramel latte theme](docs/screenshots/caramel-latte-theme.png) |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Mobile app |
+| --- |
+| <img src="docs/screenshots/mobile-app.png" alt="Mochi POS on mobile" width="240"> |
 
-### Premium Partners
+## Credits
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development/)**
-- **[Active Logic](https://activelogic.com)**
+Mascot icon by [Magnific](https://www.flaticon.com/authors/magnific) on [Flaticon](https://www.flaticon.com/).
 
-## Contributing
+Theme appearances use custom CSS color tokens defined in this project.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Use each product's stock quantity as its sellable count: units or packages in a market, and portions in a restaurant. Staff can update quantities while editing products or on the Stock page, and can mark products sold out when the shop or kitchen cannot fulfill more orders. Ingredient-level stock and recipes are not tracked.
 
-## Code of Conduct
+## Requirements
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- PHP 8.4 or newer
+- Composer
+- Bun
+- SQLite by default, or another Laravel-supported database configured in `.env`
 
-## Security Vulnerabilities
+This repository includes a `shell.nix` development environment with PHP and Composer. Enter it with `nix-shell` if those tools are not already available.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Set up locally
+
+From the project directory:
+
+```sh
+nix-shell
+cp .env.example .env
+touch database/database.sqlite
+composer install
+bun install
+php artisan key:generate
+php artisan storage:link
+php artisan migrate --seed
+```
+
+The seed data creates a demo admin account:
+
+- Email: `admin@example.com`
+- Password: `admin123`
+
+Use the demo credentials only for local development. Create cashier accounts from the admin **Team** page.
+
+When seeding in production, set `ADMIN_SEED_PASSWORD` to a unique password of at least 16 characters. The seeder refuses to create the known demo password in the production environment.
+
+Start the Laravel server, queue listener, log viewer, and Vite together:
+
+```sh
+composer run dev
+```
+
+Open [http://localhost:8000](http://localhost:8000). The Vite development server runs alongside Laravel. The PHP development server is configured with multiple workers because each SSE stock connection stays open while it streams updates.
+
+## Database commands
+
+Apply new migrations and seed any missing demo data:
+
+```sh
+php artisan migrate --seed
+```
+
+To completely reset the local database and reseed it, run:
+
+```sh
+php artisan migrate:fresh --seed
+```
+
+`migrate:fresh` drops all existing tables and data in the configured database.
+
+## Build and checks
+
+Build production frontend assets:
+
+```sh
+bun run build
+```
+
+Run the Laravel test suite:
+
+```sh
+composer test
+```
+
+## Stock and checkout behavior
+
+When a cashier adds or changes an item in the cart, the server reserves that quantity for the cashier's session. Other POS screens receive the updated sellable quantity through the stock event stream. Removing items, clearing the cart, completing checkout, or signing out releases the reservation. Abandoned reservations expire after 10 minutes.
+
+Checkout checks stock again inside a database transaction before recording the invoice. Admin stock edits cannot lower a product quantity below the amount currently reserved in open carts.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Mochi POS is licensed under the MIT License. See [LICENSE](LICENSE).
